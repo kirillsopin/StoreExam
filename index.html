@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR STORE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">NOIR</div>
+
+  <nav>
+    <button onclick="showSection('home')">Головна</button>
+    <button onclick="showSection('collections')">Колекції</button>
+    <button onclick="showSection('shop')">Магазин</button>
+  </nav>
+
+  <div class="cart" onclick="openCart()">
+    🛒 <span id="count">0</span>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="section active">
+  <div class="hero">
+    <h1>NOIR STORE</h1>
+    <p>Чорна естетика · Мінімалізм · Стиль</p>
+    <button onclick="showSection('collections')">Переглянути колекції</button>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section id="collections" class="section">
+  <h2>Колекції</h2>
+
+  <div class="collections-grid">
+
+    <div class="collection" onclick="openCollection('winter')">
+      <div class="img-slot">
+        <img src="images/winter.jpg" alt="Winter collection">
+      </div>
+      <h3>Winter 2026</h3>
+    </div>
+
+    <div class="collection" onclick="openCollection('street')">
+      <div class="img-slot">
+        <img src="images/street.jpg" alt="Street collection">
+      </div>
+      <h3>Streetwear</h3>
+    </div>
+
+    <div class="collection" onclick="openCollection('basic')">
+      <div class="img-slot">
+        <img src="images/basic.jpg" alt="Basic collection">
+      </div>
+      <h3>Basics</h3>
+    </div>
+
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="section">
+  <h2 id="shop-title">Магазин</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- CART -->
+<div id="cartModal" class="cart-modal">
+  <div class="cart-panel">
+
+    <div class="cart-header">
+      <h2>Корзина</h2>
+      <button onclick="closeCart()">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <div id="cartTotal">Total: $0</div>
+      <button class="checkout">Купити</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
